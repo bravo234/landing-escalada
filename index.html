@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloque Andino · Gimnasio de escalada en Santiago</title>
+  <meta name="description" content="Muro de bouldering en Ñuñoa con rutas para todos los niveles, clases para principiantes y pase libre mensual." />
+  <meta property="og:title" content="Bloque Andino · Escalada en Santiago" />
+  <meta property="og:description" content="Ven a tu primera sesión: inducción gratis y zapatillas en arriendo." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2A2C31" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧗</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a href="#" class="marca">Bloque Andino</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#primera-vez">Primera vez</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO: el muro ===== -->
+    <section class="hero">
+      <div class="hero__texto">
+        <h1>Sube por primera vez este sábado.</h1>
+        <p>
+          Tenemos 180 m² de muro de bouldering en Ñuñoa, con rutas nuevas cada dos semanas.
+          No necesitas cuerda, compañero ni experiencia.
+        </p>
+        <a class="boton" href="#primera-vez">Reservar inducción gratis</a>
+
+        <div class="rutas">
+          <p id="rutasTitulo">Prueba el muro: elige un color y ve su ruta</p>
+          <div class="rutas__botones" role="group" aria-labelledby="rutasTitulo">
+            <button type="button" data-ruta="amarillo" aria-pressed="false">Amarilla <span>V0 · tu primera</span></button>
+            <button type="button" data-ruta="verde" aria-pressed="false">Verde <span>V2</span></button>
+            <button type="button" data-ruta="cian" aria-pressed="false">Azul <span>V4</span></button>
+            <button type="button" data-ruta="magenta" aria-pressed="false">Fucsia <span>V6</span></button>
+          </div>
+          <p class="rutas__descripcion" id="rutaDescripcion" aria-live="polite">Cada color es una ruta distinta. Solo puedes usar presas de ese color.</p>
+        </div>
+      </div>
+
+      <div class="muro">
+        <svg id="muro" viewBox="0 0 400 520" role="img" aria-label="Muro de escalada con presas de colores"></svg>
+      </div>
+    </section>
+
+    <!-- ===== CLASES ===== -->
+    <section class="seccion" id="clases" aria-labelledby="tituloClases">
+      <div class="seccion__cabecera">
+        <h2 id="tituloClases">Clases de esta semana</h2>
+        <div class="filtro" role="group" aria-label="Filtrar por nivel">
+          <button type="button" data-nivel="todos" aria-pressed="true">Todas</button>
+          <button type="button" data-nivel="inicial" aria-pressed="false">Inicial</button>
+          <button type="button" data-nivel="intermedio" aria-pressed="false">Intermedio</button>
+          <button type="button" data-nivel="avanzado" aria-pressed="false">Avanzado</button>
+        </div>
+      </div>
+
+      <table class="clases">
+        <caption class="solo-lectores">Horario de clases</caption>
+        <thead>
+          <tr><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Nivel</th><th scope="col">Cupos</th></tr>
+        </thead>
+        <tbody id="tablaClases"></tbody>
+      </table>
+      <p class="vacio" id="sinClases" hidden>No hay clases de ese nivel esta semana. Prueba con otro filtro.</p>
+    </section>
+
+    <!-- ===== PLANES ===== -->
+    <section class="seccion planes" id="planes" aria-labelledby="tituloPlanes">
+      <h2 id="tituloPlanes">¿Qué plan te conviene?</h2>
+      <p class="seccion__intro">Dinos cuánto piensas venir y te mostramos lo más barato para ti.</p>
+
+      <form class="calculadora" id="calculadora">
+        <label class="calculadora__rango" for="visitas">
+          <span>Veces por semana: <strong id="visitasTexto">2</strong></span>
+          <input type="range" id="visitas" min="1" max="6" value="2" />
+        </label>
+        <label class="calculadora__check">
+          <input type="checkbox" id="estudiante" />
+          Soy estudiante (20 % de descuento en el plan mensual)
+        </label>
+      </form>
+
+      <ul class="opciones" id="opciones" aria-live="polite"></ul>
+    </section>
+
+    <!-- ===== PRIMERA VEZ (secuencia real → numerada) ===== -->
+    <section class="seccion" id="primera-vez" aria-labelledby="tituloPrimera">
+      <h2 id="tituloPrimera">Tu primera visita</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Reserva la inducción</h3>
+          <p>Son 30 minutos gratis con un instructor. Hay cupos todos los días a las 11:00 y a las 19:00. Escríbenos a <a href="mailto:hola@bloqueandino.cl">hola@bloqueandino.cl</a>.</p>
+        </li>
+        <li>
+          <h3>Ven con ropa cómoda</h3>
+          <p>Algo que te deje estirar las piernas. Las zapatillas de escalada las arriendas aquí por $3.000.</p>
+        </li>
+        <li>
+          <h3>Aprende a caer</h3>
+          <p>Lo primero que practicamos es bajar y caer sobre la colchoneta. Es lo que te da confianza para subir.</p>
+        </li>
+        <li>
+          <h3>Empieza por las amarillas</h3>
+          <p>Las rutas V0 están pensadas para tu primer día. La mayoría de la gente termina dos o tres en su primera sesión.</p>
+        </li>
+      </ol>
+
+      <div class="ubicacion">
+        <address>Av. Irarrázaval 3150, Ñuñoa · a 4 cuadras de metro Ñuble</address>
+        <p>Lunes a viernes de 7:00 a 23:00 · sábado y domingo de 9:00 a 21:00</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Bloque Andino es un gimnasio ficticio creado como proyecto de portafolio por <a href="https://github.com/bravo234">Gabriel V</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
